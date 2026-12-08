@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>電鍋拆解實驗室</title>
+<meta name="description" content="以立體拆解、蒸煮模擬與操作練習認識傳統外鍋加水式電鍋。">
+<meta name="theme-color" content="#fffefa">
+<!-- PWA -->
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="電鍋拆解">
+<!-- 社群分享 -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="電鍋拆解實驗室">
+<meta property="og:description" content="以立體拆解、蒸煮模擬與操作練習認識傳統外鍋加水式電鍋。">
+<meta property="og:image" content="icons/icon-512.png">
+<link rel="stylesheet" href="css/style.css">
+<link rel="modulepreload" href="js/vendor/three.min.js">
+<script type="module" src="js/app.js"></script>
+<script defer src="js/pwa.js"></script>
+</head>
+<body>
+<noscript><p style="padding:1rem;text-align:center">本頁的 3D 模型需要啟用 JavaScript。</p></noscript>
+<body>
+<header><div class="wrap head"><div class="brand"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 10h18M5 10v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8M4 10a8 4 0 0 1 16 0M10 5V3h4v2M2 13h3m14 0h3"/></svg></span>生活科技實驗室</div><button id="sound" class="button" aria-pressed="false">音效關閉</button></div></header>
+<main class="wrap">
+<section class="hero"><div class="sub">傳統外鍋加水式電鍋</div><h1>電鍋拆解實驗室</h1><p>拆開電鍋看零件，追蹤水和熱的變化，再親手完成一次煮飯流程。</p></section>
+<nav class="tabs" aria-label="學習模式"><button class="tab" data-mode="parts" aria-pressed="true">結構拆解</button><button class="tab" data-mode="science" aria-pressed="false">蒸煮原理</button><button class="tab" data-mode="practice" aria-pressed="false">操作練習</button><button class="tab" data-mode="quiz" aria-pressed="false">自我檢測</button></nav>
+<div class="workspace">
+<div>
+<section class="model" aria-label="互動電鍋模型">
+<div class="stage" id="stage"><div class="viewchip" id="viewchip">3D 拆解視圖</div><div id="pins"></div><button id="coach" class="button coach" aria-expanded="false" aria-controls="coachText">問廚房指導員</button><p id="coachText" class="feedback coach-bubble live" role="status"></p><p class="error" id="sceneError" hidden>這個瀏覽器目前無法啟用 WebGL。仍可用右側零件介紹、原理模擬和練習完成課程。</p></div>
+<div class="toolbar"><button class="button primary" id="explode" aria-pressed="true">組裝模型</button><button class="button" id="section" aria-pressed="false">剖面觀察</button><button class="button" id="resetView">回到全景</button><div class="keys" aria-label="鏡頭控制"><button class="button" data-camera="left" aria-label="向左轉">↶</button><button class="button" data-camera="closer" aria-label="放大">＋</button><button class="button" data-camera="farther" aria-label="縮小">−</button></div></div>
+<p class="toolhint">桌面拖曳旋轉、滾輪縮放 · 手機單指旋轉、雙指縮放</p>
+</section>
+<section class="meters" aria-label="模擬即時儀表">
+<div class="meter"><small>外鍋底部溫度</small><strong id="temp">24 °C</strong><div class="track"><span id="tempBar"></span></div></div>
+<div class="meter"><small>外鍋剩餘水量</small><strong id="water">0%</strong><div class="track"><span id="waterBar"></span></div></div>
+<div class="meter"><small>主加熱狀態</small><strong id="power">待機</strong></div>
+<div class="meter"><small>模擬進度</small><strong id="timing">0%</strong><div class="track"><span id="progressBar"></span></div></div>
+<p class="meter-note">溫度、水量與時間皆為教學模擬。開關跳起的溫度與保溫方式依機型而異。</p>
+</section>
+</div>
+<aside class="panel" aria-label="學習內容"><div id="lesson"></div></aside>
+</div>
+<section class="bottom">
+<details><summary>課堂探究</summary><ol><li>把外鍋水量設成兩個不同水準。比較蒸氣持續時間，並指認開關跳起前儀表哪兩項數值改變。</li><li>內鍋的水與外鍋的水各有什麼用途？若把水只倒進內鍋，會少掉哪一段傳熱過程？</li><li>畫出從電能到米飯吸收熱量的路徑。蒸氣碰到較冷的內鍋時，會發生什麼變化？</li></ol></details>
+<details><summary>使用說明與教材來源</summary><p>實際使用時，請依手邊機型說明書決定米水比例、外鍋水量、燜飯及保溫方式。蒸煮中避免接觸鍋蓋與蒸氣出口，跳起後勿立刻強壓或再次按下。開蓋時戴隔熱手套，讓熱蒸氣朝遠離臉與手的方向逸出。清潔前拔除插頭，等本體冷卻，再按說明書清潔。</p><p>機型參考 <a href="https://www.tatung.com/HomeImage/GetDocument/2651#page=4" target="_blank" rel="noopener">大同電鍋 TAC-06-S-MO 使用說明書</a>。構造與動作原理參考 <a href="https://www.bsmi.gov.tw/wSite/public/Attachment/f1456370380545.pdf#page=2" target="_blank" rel="noopener">經濟部標準檢驗局《電鍋類家電原理剖析》</a>。底部加熱器與溫控開關以教學模型示意。</p></details>
+</section>
+</main>
+</body>
+</html>
